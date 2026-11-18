@@ -27,6 +27,7 @@ ou identificadores únicos de infraestrutura.**
 | Zone ID Cloudflare | `def456...` | `{{CF_ZONE_ID}}` |
 | Token bot Telegram (Netdata) | `123456:ABCdef...` | `{{NETDATA_TELEGRAM_BOT_TOKEN}}` |
 | Chat ID Telegram | `987654321` | `{{TELEGRAM_CHAT_ID}}` |
+| Token bot Telegram (Hermes) | `123456:ABCdef...` | `{{HERMES_TELEGRAM_BOT_TOKEN}}` |
 
 ### O que NÃO precisa sanitizar
 

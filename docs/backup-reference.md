@@ -86,6 +86,14 @@ Serve de insumo para os scripts e a automação da **Fase 8** (Restic + Rclone +
 | --- | --- | --- | --- |
 | Banco PostgreSQL Dawarich | dump via `pg_dump` | Crítico | Histórico de localização — insubstituível |
 
+### Serviço — Hermes Agent
+
+| O que | Onde na VM | Categoria | Observação |
+| --- | --- | --- | --- |
+| Compose + gitignore | `/srv/the-forge/services/hermes/` | Git ✓ | Versionado no repositório |
+| `.env` do compose | `/srv/the-forge/services/hermes/.env` | Importante | UID/GID e credenciais do painel; recriável pela Etapa 2.3 do guia |
+| Dados do agente | `/mnt/data/hermes/` | Crítico | Memória, skills, sessões, `SOUL.md`, `config.yaml`, token do bot e login do ChatGPT (`auth.json`). Parar o container antes de copiar (SQLite). O backup contém credenciais — cifrar |
+
 ---
 
 ## Resumo para o script de backup (Fase 8)
@@ -97,6 +105,7 @@ Serve de insumo para os scripts e a automação da **Fase 8** (Restic + Rclone +
 /srv/the-forge/services/proxy/data/    ← SQLite NPM
 /srv/the-forge/services/proxy/letsencrypt/  ← certs SSL
 ~/.homelab/secrets.env                 ← segredos
+/mnt/data/hermes/                      ← agente Hermes (parar o container antes)
 /etc/systemd/system/tailscale-docker-forward.service
 /etc/systemd/system/tailscale-exit-masquerade.service
 /etc/systemd/resolved.conf.d/

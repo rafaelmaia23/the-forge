@@ -14,6 +14,7 @@ Infraestrutura de auto-hospedagem rodando na Oracle Cloud (ARM A1).
 | Uptime Kuma         | monitoring.srv.maiahub.com.br | Tailscale |
 | Netdata             | netdata.srv.maiahub.com.br    | Tailscale |
 | Dawarich            | dawarich.srv.maiahub.com.br   | Tailscale |
+| Hermes Agent        | hermes.maiahub.com.br         | Tailscale (painel) / Telegram |
 
 ## Infraestrutura
 

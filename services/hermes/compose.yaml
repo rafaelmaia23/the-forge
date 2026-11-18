@@ -1,0 +1,50 @@
+# Hermes Agent (Nous Research) — assistente pessoal
+#
+# Canal principal: Telegram em long polling (só tráfego de SAÍDA, sem porta aberta).
+# Painel web: só pela Tailscale, via NPM (Access List tailscale-only) + basic auth.
+# Modelo: assinatura ChatGPT Plus pelo provider openai-codex (OAuth device code).
+#
+# Primeira vez (ver docs/phases/servico-hermes-agent.md):
+#   docker compose run --rm hermes setup     # wizard: modelo + Telegram
+#   docker compose up -d
+#
+# Isolamento (ADR-016):
+#   - SEM /var/run/docker.sock — o socket equivale a root no host
+#   - SEM ports: — nada do Hermes fica exposto no IP público
+#   - Único dado persistente: /mnt/data/hermes (config, memória, skills, auth.json)
+
+services:
+  hermes:
+    image: nousresearch/hermes-agent:stable
+    container_name: hermes
+    restart: unless-stopped
+    command: gateway run
+    environment:
+      # Dono dos arquivos em /mnt/data/hermes = usuário ubuntu da VM
+      # (edita SOUL.md/config.yaml sem sudo)
+      HERMES_UID: ${HERMES_UID:?defina HERMES_UID no .env}
+      HERMES_GID: ${HERMES_GID:?defina HERMES_GID no .env}
+      TZ: America/Sao_Paulo
+      # Painel web supervisionado pelo s6 no mesmo container (porta interna 9119).
+      # Bind fora do loopback exige provider de auth — basic auth abaixo.
+      HERMES_DASHBOARD: "1"
+      HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${HERMES_DASHBOARD_BASIC_AUTH_USERNAME:-rafael}
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${HERMES_DASHBOARD_BASIC_AUTH_PASSWORD:?defina no .env}
+      HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_DASHBOARD_BASIC_AUTH_SECRET:?defina no .env}
+    volumes:
+      - /mnt/data/hermes:/opt/data
+    # Navegador headless das ferramentas web precisa de /dev/shm maior que o padrão (64 MB)
+    shm_size: 1g
+    # Teto para um loop do agente não derrubar Nextcloud & cia
+    mem_limit: 3g
+    dns:
+      # AdGuard primeiro (nomes internos do homelab), fallback público para o
+      # agente não perder o Telegram nem o modelo se o AdGuard cair. Ver ADR-012.
+      - 172.18.0.2
+      - 9.9.9.9
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

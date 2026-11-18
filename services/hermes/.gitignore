@@ -1,0 +1,7 @@
+# Credenciais do painel e UID/GID desta instalação
+.env
+
+# Os dados do Hermes ficam fora do repo, em /mnt/data/hermes (bind mount).
+# Se algum dia forem movidos para dentro do serviço, nunca commitar:
+data/
+auth.json

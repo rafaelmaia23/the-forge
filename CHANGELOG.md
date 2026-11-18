@@ -9,6 +9,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com)
 
 ### Added
 
+- `services/hermes/` — Hermes Agent (Nous Research) como assistente pessoal: gateway do Telegram em long polling (sem porta de entrada, funciona fora da Tailscale), painel em `hermes.maiahub.com.br` só pela Tailscale com basic auth, modelo pela assinatura ChatGPT Plus (provider `openai-codex`). Sem `docker.sock` e sem `ports:`; dados em `/mnt/data/hermes`. Guia em `docs/phases/servico-hermes-agent.md` (ADR-016)
 - `infrastructure/watchdog/` — três unidades systemd que verificam **comportamento**, não estado: `homelab-dns-watchdog` (resolve query real contra o AdGuard), `homelab-vpn-watchdog` (handshake + saída real pelo túnel, com failover para o gateway direto) e `homelab-stacks-boot` (reconcilia todas as stacks após o boot). Heartbeat via push monitor do Uptime Kuma — silêncio é o alerta (ADR-014)
 - `--ip-range 172.18.128.0/17` na rede `proxy`, reservando `172.18.0.0/17` para IPs fixos (ADR-011)
 - `ipv4_address` para `npm` (`172.18.0.3`) e `uptime-kuma` (`172.18.0.4`) — o primeiro casa com o `extra_hosts` do Nextcloud/Collabora, o segundo é a push URL dos watchdogs (ADR-011)
