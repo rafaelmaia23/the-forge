@@ -4,23 +4,24 @@ Infraestrutura de auto-hospedagem rodando na Oracle Cloud (ARM A1).
 
 ## Stack de serviços
 
-| Serviço             | URL                           | Acesso    |
-| ------------------- | ----------------------------- | --------- |
-| Nextcloud           | cloud.srv.maiahub.com.br      | Público   |
-| Jellyfin            | jellyfin.srv.maiahub.com.br   | Público   |
-| Nginx Proxy Manager | npm.srv.maiahub.com.br        | Tailscale |
-| Portainer           | portainer.srv.maiahub.com.br  | Tailscale |
-| AdGuard Home        | adguard.srv.maiahub.com.br    | Tailscale |
-| Uptime Kuma         | monitoring.srv.maiahub.com.br | Tailscale |
-| Netdata             | netdata.srv.maiahub.com.br    | Tailscale |
-| Dawarich            | dawarich.srv.maiahub.com.br   | Tailscale |
-| Hermes Agent        | hermes.maiahub.com.br         | Tailscale (painel) / Telegram |
+| Serviço             | URL                        | Acesso                        |
+| ------------------- | -------------------------- | ----------------------------- |
+| Nextcloud           | cloud.maiahub.com.br       | Público                       |
+| Collabora (Office)  | office.maiahub.com.br      | Público (via Nextcloud)       |
+| Nginx Proxy Manager | npm.maiahub.com.br         | Tailscale                     |
+| Portainer           | portainer.maiahub.com.br   | Tailscale                     |
+| AdGuard Home        | adguard.maiahub.com.br     | Tailscale                     |
+| Uptime Kuma         | uptimekuma.maiahub.com.br  | Tailscale                     |
+| Netdata             | netdata.maiahub.com.br     | Tailscale                     |
+| Hermes Agent        | hermes.maiahub.com.br      | Tailscale (painel) / Telegram |
+| Jellyfin            | jellyfin.maiahub.com.br    | Público — *planejado*         |
+| Dawarich            | dawarich.maiahub.com.br    | Tailscale — *planejado*       |
 
 ## Infraestrutura
 
 - **Provider:** Oracle Cloud (ARM A1)
 - **Shape:** VM.Standard.A1.Flex — 4 OCPU / 24 GB RAM
-- **OS:** Ubuntu 24.04 LTS
+- **OS:** Ubuntu 26.04 LTS (upgrade de 24.04 em 2026-11-28)
 - **Rede privada:** Tailscale (exit node + DNS)
 - **VPN de saída:** Proton VPN (kill switch + split tunnel)
 
