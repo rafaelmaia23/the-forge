@@ -7,7 +7,14 @@ Formato: [Keep a Changelog](https://keepachangelog.com)
 
 ## [Unreleased]
 
+### Changed
+
+- AdGuard `ratelimit` 20 → 200 qps. Todo o tráfego do host e dos dispositivos Tailscale chega ao AdGuard como `172.18.0.1` (gateway da rede `proxy`) e divide um único balde; rajadas de apps de celular (Instagram, SDK Xiaomi, Mercado Livre) batiam 20/s e o AdGuard descartava em silêncio, inclusive a query do `homelab-dns-watchdog` → alertas `sem-resposta-1` em 23, 25, 27 e 28/11. `ratelimit_whitelist` foi testado e **não tem efeito** na v0.107.74 (nem com `::ffff:172.18.0.1`). A porta 53 segue fechada na Security List; 200 qps ainda contém um cliente em loop (2026-11-28)
+- `homelab-stacks-boot` passa a reconciliar também a stack `hermes`, que até então dependia só do restart policy (2026-11-28)
+
 ### Added
+
+- `infrastructure/systemd/docker.service.d/10-requires-mnt-data.conf` — `RequiresMountsFor=/mnt/data`: com `nofail` no fstab, o Docker subia mesmo sem o volume e os bind mounts apontavam para o diretório vazio do disco raiz. Instalado por `provision.sh` (2026-11-28)
 
 - `services/hermes/` — Hermes Agent (Nous Research) como assistente pessoal: gateway do Telegram em long polling (sem porta de entrada, funciona fora da Tailscale), painel em `hermes.maiahub.com.br` só pela Tailscale com basic auth, modelo pela assinatura ChatGPT Plus (provider `openai-codex`). Sem `docker.sock` e sem `ports:`; dados em `/mnt/data/hermes`. Guia em `docs/phases/servico-hermes-agent.md` (ADR-016)
 - `infrastructure/watchdog/` — três unidades systemd que verificam **comportamento**, não estado: `homelab-dns-watchdog` (resolve query real contra o AdGuard), `homelab-vpn-watchdog` (handshake + saída real pelo túnel, com failover para o gateway direto) e `homelab-stacks-boot` (reconcilia todas as stacks após o boot). Heartbeat via push monitor do Uptime Kuma — silêncio é o alerta (ADR-014)

@@ -15,7 +15,10 @@
 set -uo pipefail
 
 HOMELAB_DIR="${HOMELAB_DIR:-/srv/the-forge}"
-STACKS="${HOMELAB_STACKS:-dns proxy management monitoring cloud}"
+# Ordem importa: dns primeiro (os outros resolvem nomes por ele), proxy em
+# seguida. hermes entrou em 2026-11-28 — até então só dependia do restart policy.
+# (media/location não têm compose.yaml ainda e são puladas sozinhas.)
+STACKS="${HOMELAB_STACKS:-dns proxy management monitoring cloud hermes}"
 
 log() { logger -t homelab-stacks-boot "$*"; }
 

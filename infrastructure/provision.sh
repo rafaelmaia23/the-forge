@@ -398,6 +398,12 @@ install -m 0755 "$HOMELAB_DIR"/infrastructure/watchdog/homelab-stacks-boot.sh   
 install -m 0644 "$HOMELAB_DIR"/infrastructure/watchdog/systemd/*.service /etc/systemd/system/
 install -m 0644 "$HOMELAB_DIR"/infrastructure/watchdog/systemd/*.timer   /etc/systemd/system/
 
+# Docker só sobe com /mnt/data montado — senão os bind mounts apontam para o
+# diretório vazio do disco raiz (fstab usa nofail). Ver o comentário no .conf.
+install -d -m 0755 /etc/systemd/system/docker.service.d
+install -m 0644 "$HOMELAB_DIR"/infrastructure/systemd/docker.service.d/*.conf \
+    /etc/systemd/system/docker.service.d/
+
 # O .env real fica fora do repositório — contém as push URLs do Uptime Kuma,
 # que são tokens de acesso.
 if [ ! -f /etc/homelab-watchdog.env ]; then
