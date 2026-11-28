@@ -9,6 +9,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com)
 
 ### Changed
 
+- Upgrade do host Ubuntu 24.04 → **26.04 LTS** (kernel 7.0). O `do-release-upgrade` desativou os repositórios de terceiros; reativados com os repositórios oficiais em formato deb822 (`/etc/apt/sources.list.d/*.sources`): Docker e Tailscale em `resolute`, GitHub CLI, Proton VPN e Claude Desktop em `stable`. Fingerprints das chaves conferidas com as publicadas pelos fornecedores. Backup dos arquivos antigos em `/root/apt-sources-pre-resolute-2026-11-28/`. O 26.04 usa `sudo-rs` por padrão, que rejeita os curingas do sudoers do Oracle Cloud Agent (só afeta o usuário `snap_daemon`) — mantido; para voltar: `update-alternatives --set sudo /usr/bin/sudo.ws` (2026-11-28)
+- README: domínios atualizados para `*.maiahub.com.br` (sem `.srv`), Uptime Kuma em `uptimekuma.`, Collabora adicionado, Jellyfin/Dawarich marcados como planejados (2026-11-28)
+
 - AdGuard `ratelimit` 20 → 200 qps. Todo o tráfego do host e dos dispositivos Tailscale chega ao AdGuard como `172.18.0.1` (gateway da rede `proxy`) e divide um único balde; rajadas de apps de celular (Instagram, SDK Xiaomi, Mercado Livre) batiam 20/s e o AdGuard descartava em silêncio, inclusive a query do `homelab-dns-watchdog` → alertas `sem-resposta-1` em 23, 25, 27 e 28/11. `ratelimit_whitelist` foi testado e **não tem efeito** na v0.107.74 (nem com `::ffff:172.18.0.1`). A porta 53 segue fechada na Security List; 200 qps ainda contém um cliente em loop (2026-11-28)
 - `homelab-stacks-boot` passa a reconciliar também a stack `hermes`, que até então dependia só do restart policy (2026-11-28)
 
