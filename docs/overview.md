@@ -64,7 +64,7 @@ O Projeto Homelab é uma infraestrutura de auto-hospedagem completa rodando na *
 | Arquitetura                   | ARM (AArch64)                     |
 | OCPUs                         | 4                                 |
 | RAM                           | 24 GB                             |
-| OS                            | Ubuntu 24.04 LTS                  |
+| OS                            | Ubuntu 26.04 LTS                  |
 | Boot Volume                   | 50 GB (SO + containers)           |
 | Block Volume                  | 150 GB montado em `/mnt/data`     |
 | Total Free Tier Block Storage | 200 GB                            |
@@ -304,7 +304,7 @@ Thumbs.db
 ### 6.1 DNS — AdGuard Home
 
 **Diretório:** `services/dns/`  
-**Acesso:** `adguard.srv.maiahub.com.br` (privado — apenas Tailscale)  
+**Acesso:** `adguard.maiahub.com.br` (privado — apenas Tailscale)  
 **Porta interna:** `3000`
 
 **Função:** Servidor DNS privado para todos os dispositivos da rede Tailscale. Filtra anúncios, trackers e malware antes que a requisição saia da rede.
@@ -342,7 +342,7 @@ Rewrites individuais por serviço — sem wildcards. Ver [ADR-007](decisions/ADR
 ### 6.2 Proxy Reverso — Nginx Proxy Manager
 
 **Diretório:** `services/proxy/`  
-**Acesso ao painel:** `npm.srv.maiahub.com.br` (privado — apenas Tailscale)  
+**Acesso ao painel:** `npm.maiahub.com.br` (privado — apenas Tailscale)  
 **Portas expostas:** `80`, `443` (públicas) e `81` (painel, interno)
 
 **Função:** Único ponto de entrada para todo tráfego HTTP/HTTPS. Gerencia certificados SSL via Let's Encrypt (DNS Challenge com Cloudflare API) e controla quais serviços são públicos vs. privados via Access Lists.
@@ -367,7 +367,7 @@ Rewrites individuais por serviço — sem wildcards. Ver [ADR-007](decisions/ADR
 
 **Certificados:**
 
-- Wildcard `*.srv.maiahub.com.br` via DNS Challenge (Cloudflare API)
+- Um certificado Let's Encrypt por host (`cloud.maiahub.com.br`, `npm.maiahub.com.br`, ...) via DNS Challenge (Cloudflare API) — sem wildcard
 - Não copiar certificados da Hostinger — emitir novos na Oracle
 - Renovação automática gerenciada pelo próprio NPM
 
@@ -376,7 +376,7 @@ Rewrites individuais por serviço — sem wildcards. Ver [ADR-007](decisions/ADR
 ### 6.3 Cloud — Nextcloud Stack Completa
 
 **Diretório:** `services/cloud/`  
-**Acesso:** `cloud.srv.maiahub.com.br` (público)  
+**Acesso:** `cloud.maiahub.com.br` (público)  
 **Versão:** `nextcloud:30-apache` (verificar compatibilidade com plugins ao subir)
 
 **Decisão arquitetural:** Stack manual em containers separados, sem usar Nextcloud AIO. Isso garante controle total de cada componente, facilita debugging e versionamento. Ver ADR-003.
@@ -455,13 +455,13 @@ REDIS_HOST_PASSWORD=<senha_redis>
 
 NEXTCLOUD_ADMIN_USER=rmf
 NEXTCLOUD_ADMIN_PASSWORD=<senha_admin>
-NEXTCLOUD_TRUSTED_DOMAINS=cloud.srv.maiahub.com.br
+NEXTCLOUD_TRUSTED_DOMAINS=cloud.maiahub.com.br
 OVERWRITEPROTOCOL=https
-OVERWRITECLIURL=https://cloud.srv.maiahub.com.br
+OVERWRITECLIURL=https://cloud.maiahub.com.br
 NC_default_phone_region=BR
 
 # Collabora
-COLLABORA_DOMAIN=cloud.srv.maiahub.com.br
+COLLABORA_DOMAIN=cloud.maiahub.com.br
 
 # ClamAV
 CLAMAV_NO_FRESHCLAMD=false
@@ -472,7 +472,7 @@ CLAMAV_NO_FRESHCLAMD=false
 ### 6.4 Mídia — Jellyfin + Arr Stack
 
 **Diretório:** `services/media/`  
-**Acesso Jellyfin:** `jellyfin.srv.maiahub.com.br` (público)  
+**Acesso Jellyfin:** `jellyfin.maiahub.com.br` (público)  
 **Demais:** acessíveis apenas via Tailscale (sem domínio próprio, ou via subdomínios privados)
 
 | Container     | Imagem                           | Porta interna | Função                                     |
@@ -500,7 +500,7 @@ volumes:
 ### 6.5 Gerenciamento — Portainer
 
 **Diretório:** `services/management/`  
-**Acesso:** `portainer.srv.maiahub.com.br` (privado — apenas Tailscale)  
+**Acesso:** `portainer.maiahub.com.br` (privado — apenas Tailscale)  
 **Porta interna:** `9000`
 
 Gerenciamento visual de containers Docker. Útil para inspecionar logs, reiniciar containers e monitorar uso de recursos sem precisar de SSH para operações simples.
@@ -515,7 +515,7 @@ Gerenciamento visual de containers Docker. Útil para inspecionar logs, reinicia
 
 #### Uptime Kuma
 
-**Acesso:** `monitoring.srv.maiahub.com.br` (privado — apenas Tailscale)  
+**Acesso:** `uptimekuma.maiahub.com.br` (privado — apenas Tailscale)  
 **Porta interna:** `3001`  
 **Função:** Monitoramento de uptime e disponibilidade dos serviços com alertas (Telegram, email, etc.).
 
@@ -528,7 +528,7 @@ Gerenciamento visual de containers Docker. Útil para inspecionar logs, reinicia
 
 #### Netdata
 
-**Acesso:** `netdata.srv.maiahub.com.br` (privado — apenas Tailscale)  
+**Acesso:** `netdata.maiahub.com.br` (privado — apenas Tailscale)  
 **Porta interna:** `19999`  
 **Função:** Métricas em tempo real do servidor (CPU, RAM, disco, rede, containers Docker).
 
@@ -537,7 +537,7 @@ Gerenciamento visual de containers Docker. Útil para inspecionar logs, reinicia
 ### 6.7 Localização — Dawarich
 
 **Diretório:** `services/location/`  
-**Acesso:** `dawarich.srv.maiahub.com.br` (privado — apenas Tailscale)
+**Acesso:** `dawarich.maiahub.com.br` (privado — apenas Tailscale)
 
 Substituto self-hosted para o Life360. Histórico de localização com mapa, importação do histórico do Google Maps (formato Takeout), API compatível com Overland (app iOS/Android para envio de localização).
 
@@ -912,7 +912,7 @@ Backup não testado é backup inválido. Mensalmente:
 ### Fase 5 — Nextcloud
 
 - [ ] **5.1** Subir a stack: `cd /srv/services/cloud && docker compose up -d`
-- [ ] **5.2** Aguardar inicialização e acessar `cloud.srv.maiahub.com.br`
+- [ ] **5.2** Aguardar inicialização e acessar `cloud.maiahub.com.br`
 - [ ] **5.3** Configurar proxy host no NPM (público, Force SSL, HTTP/2)
 - [ ] **5.4** Instalar todos os apps listados na seção 6.3
 - [ ] **5.5** Configurar Collabora, Elasticsearch, ClamAV, notify_push nas configurações admin
@@ -990,7 +990,7 @@ Backup não testado é backup inválido. Mensalmente:
 | --- | ------------------------------------------- | ---------------------------------------------------------------- |
 | 5   | Armazenamento de mídia esgotando os 150GB   | Monitorar com Netdata + alertas no Uptime Kuma para uso de disco |
 | 6   | Backup não testado = backup inválido        | Executar restore de teste na Fase 8 antes de cancelar Hostinger  |
-| 7   | `NEXTCLOUD_TRUSTED_DOMAINS` mal configurado | Definir corretamente `cloud.srv.maiahub.com.br` antes de subir   |
+| 7   | `NEXTCLOUD_TRUSTED_DOMAINS` mal configurado | Definir corretamente `cloud.maiahub.com.br` antes de subir   |
 | 8   | Certificados expirando silenciosamente      | Monitor no Uptime Kuma com check de certificado SSL              |
 
 ### Baixo Risco
@@ -1093,8 +1093,8 @@ docker exec -u www-data nextcloud php occ app:list
 tailscale ip -4
 
 # Testar DNS do AdGuard
-dig @<IP_TAILSCALE_VPS> cloud.srv.maiahub.com.br
-nslookup portainer.srv.maiahub.com.br <IP_TAILSCALE_VPS>
+dig @<IP_TAILSCALE_VPS> cloud.maiahub.com.br
+nslookup portainer.maiahub.com.br <IP_TAILSCALE_VPS>
 
 # Inspecionar rede Docker proxy
 docker network inspect proxy
